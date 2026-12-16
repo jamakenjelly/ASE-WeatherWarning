@@ -1,0 +1,6 @@
+{
+  "FullName": "Weather Warning",
+  "Description": "Detects weather event start functions, displays HUD notifications, and can block selected weather events.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}

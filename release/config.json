@@ -1,0 +1,98 @@
+{
+  "Enabled": true,
+  "//DebugMode": "Logs every weather-related ProcessEvent with its full function name. Discovery is done - the map fires start/stop back to back, so they carry no duration. Leave off unless investigating a new map.",
+  "DebugMode": false,
+  "//DisableWeatherFog": "The ONLY setting that actually removes fog. Sets ARK's own AShooterGameMode.bDisableWeatherFog. A disabled Fog event below only suppresses the warning message - it cannot remove fog, because fog is not started by a ProcessEvent call. Clouds have no server-side control at all and cannot be removed by any plugin.",
+  "DisableWeatherFog": true,
+  "NotifyPlayers": true,
+  "DisplayScale": 0.75,
+  "DisplaySeconds": 10.0,
+  "PrefixNewLines": 2,
+  "PrefixSpaces": 4,
+  "RepeatCooldownSeconds": 25.0,
+  "//Events": "Enabled=true: the storm runs and players get one warning when it starts. Enabled=false: the storm is suppressed and NOTHING is shown. ActiveSeconds is still used even with NotifyOnJoin off - it is the window that stops a storm re-warning, since the map fires its start function repeatedly rather than once.",
+  "Events": [
+    {
+      "Name": "Sandstorm",
+      "Enabled": true,
+      "Message": "Sandstorm incoming",
+      "Keywords": [
+        "sandstorm",
+        "sand_storm"
+      ],
+      "ActiveMessage": "Sandstorm is active",
+      "ActiveSeconds": 600
+    },
+    {
+      "Name": "Electrical Storm",
+      "Enabled": true,
+      "Message": "Electrical Storm incoming",
+      "Keywords": [
+        "electricalstorm",
+        "electricstorm",
+        "electrical_storm",
+        "electric_storm"
+      ],
+      "ActiveMessage": "Electrical Storm is active",
+      "ActiveSeconds": 480
+    },
+    {
+      "Name": "Superheat",
+      "Enabled": true,
+      "Message": "Superheat incoming",
+      "Keywords": [
+        "superheat",
+        "super_heat",
+        "heatwave",
+        "heat_wave"
+      ],
+      "ActiveMessage": "Superheat is active",
+      "ActiveSeconds": 1800
+    },
+    {
+      "Name": "Rain Storm",
+      "Enabled": true,
+      "Message": "Rain incoming",
+      "Keywords": [
+        "rainstorm",
+        "rain_storm",
+        "weather_rain",
+        "rain_weather"
+      ],
+      "ActiveMessage": "Rain Storm is active",
+      "ActiveSeconds": 600
+    },
+    {
+      "Name": "Blizzard",
+      "Enabled": true,
+      "Message": "Blizzard incoming",
+      "Keywords": [
+        "blizzard",
+        "snowstorm",
+        "snow_storm"
+      ],
+      "ActiveMessage": "Blizzard is active",
+      "ActiveSeconds": 600
+    },
+    {
+      "Name": "Fog",
+      "Enabled": false,
+      "Message": "Fog incoming",
+      "Keywords": [
+        "weatherfog",
+        "fogweather",
+        "startfog",
+        "beginfog"
+      ],
+      "ActiveMessage": "Fog is active",
+      "ActiveSeconds": 600
+    }
+  ],
+  "//DisplaySeconds": "How long the storm warning stays on screen before disappearing, in seconds.",
+  "//NotifyOnJoin": "OFF - only the start warning is shown. Set true to also tell players who join mid-storm that one is running ('Superheat is active'); the code for it is still there, just switched off.",
+  "NotifyOnJoin": false,
+  "JoinNotifyDelaySeconds": 8.0,
+  "//ShowRemainingTime": "OFF. Storm duration in ARK is randomised within a range, so any countdown would be invented rather than reported - it would tick down to zero while the storm was still running, or hit zero long after it ended. The plugin gets no end signal to correct against, so no number is shown at all.",
+  "ShowRemainingTime": false,
+  "//RepeatCooldownSeconds": "Largely superseded: repeat warnings are now gated on the event's ActiveSeconds window instead, so one storm produces one warning. Kept as a floor."
+}
